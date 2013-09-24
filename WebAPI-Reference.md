@@ -1,3 +1,7 @@
 > [[Datapaths|Datapaths]]
 
-> [[DHCP ranges|DHCP-Ranges]]
+> [[DHCP Ranges|DHCP-Ranges]]
+
+> [[IP Addresses|IP-Addresses]]
+
+> [[IP Leases|IP-Leases]]
