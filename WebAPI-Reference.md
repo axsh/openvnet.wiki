@@ -1,3 +1,3 @@
-> [[datapaths|datapaths]]
+> [[Datapaths|Datapaths]]
 
-> [[dhcp_ranges|dhcp_ranges]]
+> [[DHCP ranges|DHCP-Ranges]]
