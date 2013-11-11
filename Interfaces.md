@@ -1,4 +1,3 @@
-
 ***
 
 ## Create
@@ -16,7 +15,7 @@ POST
 <tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
 <tr><td>display_name</td><td>String</td><td>optional</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>String</td><td>optional</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>String</td><td>optional</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>String</td><td>optional</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>String</td><td>required</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>String</td><td>optional</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>String</td><td>optional</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
@@ -28,7 +27,7 @@ POST
 <tr><td>uuid</td><td>The uuid of the new interface.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
@@ -57,7 +56,7 @@ List of the interface, the element is the following.
 <tr><td>uuid</td><td>The uuid of the interface.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
@@ -88,7 +87,7 @@ GET
 <tr><td>uuid</td><td>The uuid of the interface.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
@@ -136,7 +135,7 @@ PUT
 <tr><td>UUID</td><td>String</td><td>required</td><td>The uuid of the interface to update. It specifies by url-path of URL. See 'URL Request'.</td></tr>
 <tr><td>display_name</td><td>String</td><td>optional</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>String</td><td>optional</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>String</td><td>optional</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>String</td><td>optional</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>String</td><td>required</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>String</td><td>optional</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>String</td><td>optional</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
@@ -149,7 +148,7 @@ Interface information after updating.
 <tr><td>uuid</td><td>The uuid of the interface.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
 <tr><td>network_uuid</td><td>The uuid of the network this interface is in.</td></tr>
-<tr><td>ipvr_address</td><td>The ipv4 address for this interface.</td></tr>
+<tr><td>ipv4_address</td><td>The ipv4 address for this interface.</td></tr>
 <tr><td>mac_address</td><td>The mac address for this interface.</td></tr>
 <tr><td>owner_datapath_uuid</td><td>The uuid of the datapath that owns this interface.</td></tr>
 <tr><td>mode</td><td>The network mode. Can be either 'vid' or 'simulated'.</td></tr>
