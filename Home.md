@@ -1,4 +1,5 @@
 # Welcome to the Wakame-VNet wiki!
 ### Documentation
 
-> [[WebAPI Reference|WebAPI-Reference]]
+- [Installation Guide](https://github.com/axsh/openvnet/blob/master/InstallGuide.md)
+- [[WebAPI Reference|WebAPI-Reference]]
