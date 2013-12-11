@@ -1,4 +1,3 @@
-
 ***
 
 ## Create
@@ -15,11 +14,12 @@ POST
 <table>
 <tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
 <tr><td>display_name</td><td>string</td><td>required</td><td>Human readable display name.</td></tr>
+<tr><td>dpid</td><td>string</td><td>required</td><td>Hexadecimal id for the datapath.</td></tr>
+<tr><td>node_id</td><td>string</td><td>required</td><td>The node id for the datapath.</td></tr>
+<tr><td>uuid</td><td>string</td><td>optional</td><td>The uuid of the new datapath. A unique character string is specified within a datapaths table. </td></tr>
+<tr><td>dc_segment_uuid</td><td>string</td><td>optional</td><td>The datapath's dc segment uuid.</td></tr>
 <tr><td>ipv4_address</td><td>string</td><td>optional</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>fixnum</td><td>optional</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>string</td><td>required</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>string</td><td>optional</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>node_id</td><td>string</td><td>optional</td><td>The node id for the datapath.</td></tr>
 </table>
 
 ### Response Elements
@@ -27,10 +27,10 @@ POST
 <tr><th>field</th><th>description</th></tr>
 <tr><td>uuid</td><td>The uuid of the new datapath.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
 <tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
 <tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
+<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>node_id</td><td>The node id for the datapath.</td></tr>
 <tr><td>created_at</td><td>The created date of the datapath.</td></tr>
 <tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
@@ -56,10 +56,10 @@ List of the datapath, the element is the following.
 <tr><th>field</th><th>description</th></tr>
 <tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
 <tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
 <tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
+<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>node_id</td><td>The node id for the datapath</td></tr>
 <tr><td>created_at</td><td>The created date of the datapath.</td></tr>
 <tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
@@ -87,10 +87,10 @@ GET
 <tr><th>field</th><th>description</th></tr>
 <tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
 <tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
 <tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
+<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>node_id</td><td>The node id for the datapath</td></tr>
 <tr><td>created_at</td><td>The created date of the datapath.</td></tr>
 <tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
@@ -135,10 +135,10 @@ PUT
 <tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
 <tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath to update. It specifies by url-path of URL. See 'URL Request'.</td></tr>
 <tr><td>display_name</td><td>string</td><td>optional</td><td>Human readable display name.</td></tr>
-<tr><td>ipv4_address</td><td>string</td><td>optional</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>fixnum</td><td>optional</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
 <tr><td>dpid</td><td>string</td><td>required</td><td>Hexadecimal id for the datapath.</td></tr>
 <tr><td>dc_segment_uuid</td><td>string</td><td>optional</td><td>The datapath's dc segment uuid.</td></tr>
+<tr><td>ipv4_address</td><td>string</td><td>optional</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>node_id</td><td>string</td><td>optional</td><td>The node id for the datapath.</td></tr>
 </table>
 
@@ -147,10 +147,10 @@ PUT
 <tr><th>field</th><th>description</th></tr>
 <tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
 <tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
 <tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
 <tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
+<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
 <tr><td>node_id</td><td>The node id for the datapath</td></tr>
 <tr><td>created_at</td><td>The created date of the datapath.</td></tr>
 <tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
@@ -165,7 +165,7 @@ Create a new datapath_network to be related to datapath.
 http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/networks/NETWORK_UUID
 
 ### Method
-PUT
+POST
 
 ### Request Parameters
 <table>
@@ -221,9 +221,9 @@ GET
 </table>
 
 
-## Delete datapath_network 
+## Delete datapath_network
 ### Description
-Delete specified the datapath related datapath_network.
+Delete datapath_network related datapath.
 
 ### Request URL
 http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/networks/NETWORK_UUID
@@ -261,7 +261,7 @@ Create a new route_link to be related to datapath.
 http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/route_links/ROUTE_LINK_UUID
 
 ### Method
-PUT
+POST
 
 ### Request Parameters
 <table>
@@ -281,10 +281,9 @@ PUT
 #### The route_link information
 <table>
 <tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the route_link.</td></tr>
+<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
 <tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>created_at</td><td>The created date of the route_link.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the route_link.</td></tr>
+<tr><td>is_connected</td><td>Flag that detemines if the route_link is connected or not.</td></tr>
 </table>
 
 
@@ -314,10 +313,9 @@ GET
 #### The route_link information
 <table>
 <tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the route_link.</td></tr>
+<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
 <tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>created_at</td><td>The created date of the route_link.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the route_link.</td></tr>
+<tr><td>is_connected</td><td>Flag that detemines if the route_linkff is connected or not.</td></tr>
 </table>
 
 
@@ -348,8 +346,6 @@ DELETE
 #### The route_link information
 <table>
 <tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the route_link.</td></tr>
+<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
 <tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>created_at</td><td>The created date of the route_link.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the route_link.</td></tr>
-</table>
+<tr><td>is_connected</td><td>Flag that detemines if the route_linkff is connected or not.</td></tr>
