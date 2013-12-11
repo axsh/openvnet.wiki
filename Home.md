@@ -1,4 +1,4 @@
-# Welcome to the Wakame-VNet wiki!
+# Welcome to the OpenVNet wiki
 ### Documentation
 
 - [Installation Guide](https://github.com/axsh/openvnet/blob/master/InstallGuide.md)
