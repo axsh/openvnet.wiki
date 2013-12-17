@@ -1,48 +1,61 @@
 ***
 
-## Create
+## Create an datapath
 ### Description
-Create a new datapath.
+Create the new datapath.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths
 
 ### Method
 POST
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>display_name</td><td>string</td><td>required</td><td>Human readable display name.</td></tr>
-<tr><td>dpid</td><td>string</td><td>required</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>node_id</td><td>string</td><td>required</td><td>The node id for the datapath.</td></tr>
-<tr><td>uuid</td><td>string</td><td>optional</td><td>The uuid of the new datapath. A unique character string is specified within a datapaths table. </td></tr>
-<tr><td>dc_segment_uuid</td><td>string</td><td>optional</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>string</td><td>optional</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>is_connected</td><td>fixnum</td><td>optional</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-</table>
++ display_name
+  + *Required* **string** - Human readable display name.
++ dpid
+  + *Required* **string** - Hexadecimal id for the datapath.
++ node_id
+  + *Required* **string** - The node id for the datapath.
++ dc_segment_uuid
+  + *Optional* **string** - The datapath's dc segment uuid.
++ ipv4_address
+  + *Optional* **string** - Ipv4 address for the datapath.
++ is_connected
+  + *Optional* **fixnum** - Flag that detemines if the datapath is connected or not.
++ uuid
+  + *Optional* **string** - If omitted, the systemdefault is used.
+
+
+### Example
+    curl -s -X POST \
+    --data-urlencode uuid=dp-node1 \
+    --data-urlencode display_name=node1 \
+    --data-urlencode node_id=node1 \
+    --data-urlencode dc_segment_uuid=ds-seg1 \
+    --data-urlencode ipv4_address=172.16.20.10 \
+    --data-urlencode dpid=0x00004e6d2b508f4c \
+    http://localhost:9090/api/1.0/datapaths
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the new datapath.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>node_id</td><td>The node id for the datapath.</td></tr>
-<tr><td>created_at</td><td>The created date of the datapath.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
-</table>
++ uuid
++ display_name
++ dc_segment_uuid
++ dpid
++ ipv4_address
++ is_connected
++ node_id
++ created_at - The created date of the datapath.
++ updated_at - The updated date of the datapath.
 
 
-## List
+
+## List of datapath
 ### Description
-Get a list of datapaths.
+Get list of datapaths.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths
 
 ### Method
 GET
@@ -50,302 +63,302 @@ GET
 ### Request Parameters
 None
 
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/datapaths
+
 ### Response Elements
-List of the datapath, the element is the following.
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>node_id</td><td>The node id for the datapath</td></tr>
-<tr><td>created_at</td><td>The created date of the datapath.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
-</table>
+The list element is the following.
+
++ uuid
++ display_name
++ dc_segment_uuid
++ dpid
++ ipv4_address
++ is_connected
++ node_id
++ created_at
++ updated_at
 
 
-## Show
+
+## Show the datapath
 ### Description
-Get specified datapath details.
+Get the specified datapath details.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*
 
 ### Method
 GET
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath to refer to. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** -- The uuid of the datapath to refer to.
+
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/datapaths/dp-node1
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>node_id</td><td>The node id for the datapath</td></tr>
-<tr><td>created_at</td><td>The created date of the datapath.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
-</table>
++ uuid
++ display_name
++ dc_segment_uuid
++ dpid
++ ipv4_address
++ is_connected
++ node_id
++ created_at
++ updated_at
 
 
-## Delete
+
+## Delete the datapath
 ### Description
-Delete specified datapath.
+Delete the specified datapath.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*
 
 ### Method
 DELETE
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath to delete. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath to delete.
+
+### Example
+    curl -s -X DELETE \
+    http://localhost:9090/api/1.0/datapaths/dp-node1
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the deleted datapath.</td></tr>
-</table>
++ uuid - The uuid of the deleted datapath.
 
 
-## Update
+
+## Update the datapath
 ### Description
-Update specified datapath.
+Update the specified datapath.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*
 
 ### Method
 PUT
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath to update. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>display_name</td><td>string</td><td>optional</td><td>Human readable display name.</td></tr>
-<tr><td>is_connected</td><td>fixnum</td><td>optional</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>string</td><td>required</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>string</td><td>optional</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>string</td><td>optional</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>node_id</td><td>string</td><td>optional</td><td>The node id for the datapath.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The UUID of the datapath to update.
++ dc_segment_uuid
+  + *Optional* **string** - The datapath's dc segment uuid.
++ display_name
+  + *Optional* **string** - Human readable display name.
++ dpid
+  + *Optional* **string** - Hexadecimal id for the datapath.
++ ipv4_address
+  + *Optional* **string** - Ipv4 address for the datapath.
++ is_connected
+  + *Optional* **fixnum** - Flag that detemines if the datapath is connected or not.
++ node_id
+  + *Optional* **string** - The node id for the datapath.
+
+### Example
+    curl -s -X PUT \
+    --data-urlencode display_name=node11 \
+    --data-urlencode node_id=node1 \
+    --data-urlencode dc_segment_uuid=ds-seg1 \
+    --data-urlencode ipv4_address=172.16.20.10 \
+    --data-urlencode dpid=0x00004e6d2b508f4c \
+    http://localhost:9090/api/1.0/datapaths/dp-node1
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the datapath is connected or not.</td></tr>
-<tr><td>dpid</td><td>Hexadecimal id for the datapath.</td></tr>
-<tr><td>dc_segment_uuid</td><td>The datapath's dc segment uuid.</td></tr>
-<tr><td>ipv4_address</td><td>Ipv4 address for the datapath.</td></tr>
-<tr><td>node_id</td><td>The node id for the datapath</td></tr>
-<tr><td>created_at</td><td>The created date of the datapath.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the datapath.</td></tr>
-</table>
++ uuid
++ display_name
++ dc_segment_uuid
++ dpid
++ ipv4_address
++ is_connected
++ node_id
++ created_at
++ updated_at
 
 
-## Create datapath_network 
+
+## Create the datapath_network 
 ### Description
-Create a new datapath_network to be related to datapath.
+Create the new datapath_network and associate datapath and network.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/networks/NETWORK_UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/networks/*NETWORK_UUID*
 
 ### Method
 POST
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>NETWORK_UUID</td><td>string</td><td>required</td><td>The uuid of the network to relate. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>broadcast_mac_addr</td><td>string</td><td>required</td><td>The broadcast MAC address for mac2mac to use in this network.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
++ *NETWORK_UUID*
+  + *Required* **string** - The uuid of the network to relate.
++ broadcast_mac_addr
+  + *Required* **string** - The broadcast MAC address for mac2mac to use in this network.
+
+### Example
+    curl -s -X POST \
+    --data-urlencode broadcast_mac_address=08:00:27:10:03:01 \
+    http://localhost:9090/api/1.0/datapaths/dp-node1/networks/nw-public
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>networks</td><td>The list of the network information. In this case, an element is one. See the table below for an element.</td></tr>
-</table>
++ uuid - The uuid of datapath.
++ networks - The list of the network information.
 
 #### The network information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>network_uuid</td><td>The uuid of the network.</td></tr>
-<tr><td>broadcast_mac_address</td><td>The uuid of the datapath.</td></tr>
-</table>
++ network_uuid
++ broadcast_mac_address
+
 
 
 ## List of datapath_network 
 ### Description
-Get the list of datapath related datapath_network.
+Get list of datapath_networks relevant to the datapath.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/networks/
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/networks
 
 ### Method
 GET
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
+
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/datapaths/dp-node1/networks
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>networks</td><td>The list of the network information. See the table below for an element.</td></tr>
-</table>
++ uuid
++ networks - The list of the network information. See the table below for an element.
 
 #### The network information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>network_uuid</td><td>The uuid of the network.</td></tr>
-<tr><td>broadcast_mac_address</td><td>The uuid of the datapath.</td></tr>
-</table>
++ network_uuid
++ broadcast_mac_address
 
 
-## Delete datapath_network
+
+## Delete the datapath_network
 ### Description
-Delete datapath_network related datapath.
+Delete the datapath_network relevant to the specified datapath and network.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/networks/NETWORK_UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/networks/*NETWORK_UUID*
 
 ### Method
 DELETE
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>NETWORK_UUID</td><td>string</td><td>required</td><td>The uuid of the network. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
++ *NETWORK_UUID*
+  + *Required* **string** - The uuid of the network.
+
+### Example
+    curl -s -X DELETE \
+    http://localhost:9090/api/1.0/datapaths/dp-node1/networks/nw-public
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>networks</td><td>The list of the deleted datapath_network information. See the table below for an element.</td></tr>
-</table>
++ uuid - The uuid of the datapath.
++ networks - The list of the deleted datapath_network information. See the table below for an element.
 
 #### The datapath_network information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>network_uuid</td><td>The uuid of the network.</td></tr>
-<tr><td>broadcast_mac_address</td><td>The uuid of the datapath.</td></tr>
-</table>
++ network_uuid
++ broadcast_mac_address
 
 
-## Create route_link
+
+## Create the datapath_route_link
 ### Description
-Create a new route_link to be related to datapath.
+Create the new datapath_route_link and associate datapath and route_link.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/route_links/ROUTE_LINK_UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/route_links/*ROUTE_LINK_UUID*
 
 ### Method
 POST
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>ROUTE_LINK_UUID</td><td>string</td><td>required</td><td>The uuid of the route_link to relate. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>link_mac_address</td><td>string</td><td>required</td><td>The mac address to use for this link.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
++ *ROUTE_LINK_UUID*
+  + *Required* **string** - The uuid of the route_link to relate.
++ interface_uuid
+  + *Required* **string** - The uuid of interface.
++ mac_address
+  + *Required* **string** - The mac address to use for this link.
+
+### Example
+    curl -s -X POST \
+    http://localhost:9090/api/1.0/datapaths/dp-node1/route_links/rl-vnetlink1
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>route_links</td><td>The list of the route_link information. In this case, an element is one. See the table below for an element.</td></tr>
-</table>
++ uuid - The uuid of the datapath.
++ route_links - The created datapath_route_link information. See the table below for an element.
 
-#### The route_link information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
-<tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the route_link is connected or not.</td></tr>
-</table>
+#### The network information
++ route_link_uuid
++ mac_address
++ is_connected - Flag that detemines if the route_link is connected or not.
 
 
-## List of route_link
+
+## List of datapath_route_link
 ### Description
-Get the list of datapath related route_link.
+Get list of datapath_route_links relevant to the datapath.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/route_links
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/route_links
 
 ### Method
 GET
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
+
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/datapaths/*UUID*/route_links
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>route_links</td><td>The list of the route_link information. See the table below for an element.</td></tr>
-</table>
++ uuid - The uuid of the datapath.
++ route_links - The list of the datapath_route_link information. See the table below for an element.
 
-#### The route_link information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
-<tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the route_linkff is connected or not.</td></tr>
-</table>
+#### The network information
++ route_link_uuid
++ mac_address
++ is_connected
 
 
-## Delete route_link
+
+## Delete the datapath_route_link
 ### Description
-Delete the datapath related route_link.
+Delete the datapath_route_link relevant to the specified datapath and route_link.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/datapaths/UUID/route_links/ROUTE_LINK_UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/datapaths/*UUID*/route_links/*ROUTE_LINK_UUID*
 
 ### Method
 DELETE
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>string</td><td>required</td><td>The uuid of the datapath. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>ROUTE_LINK_UUID</td><td>string</td><td>required</td><td>The uuid of the route_link to relate. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the datapath.
++ *ROUTE_LINK_UUID*
+  + *Required* **string** - The uuid of the route_link to relate.
+
+### Example
+    curl -s -X DELETE \
+    http://localhost:9090/api/1.0/datapaths/dp-node1/route_links/rl_vnetlink1
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the datapath.</td></tr>
-<tr><td>route_links</td><td>The list of the deleted route_link information. See the table below for an element.</td></tr>
-</table>
-
-#### The route_link information
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>route_link_uuid</td><td>The uuid of the route_link.</td></tr>
-<tr><td>mac_address</td><td>The mac_address for this link.</td></tr>
-<tr><td>is_connected</td><td>Flag that detemines if the route_linkff is connected or not.</td></tr>
++ uuid - The uuid of the datapath.
++ route_links - The deleted datapath_route_link information. See the table below for an element.
