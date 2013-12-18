@@ -1,44 +1,53 @@
-
 ***
 
 ## Create
 ### Description
-Create a new network_service.
+Create the new network_service.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/network_services
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/network_services
 
 ### Method
 POST
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>display_name</td><td>String</td><td>required</td><td>Human readable display name.</td></tr>
-<tr><td>interface_uuid</td><td>String</td><td>optional</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>incoming_port</td><td>String</td><td>optional</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>String</td><td>optional</td><td>The outgoing port for this network service.</td></tr>
-</table>
++ display_name
+  + *Required* **string** - Human readable display name.
++ incoming_port
+  + *Optional* **string** - The incoming port for this network service.
++ interface_uuid
+  + *Optional* **string** - The interface uuid for this network service.
++ outgoing_port
+  + *Optional* **string** - The outgoing port for this network service.
++ uuid
+  + *Optional* **string** - If omitted, the systemdefault is used.
+
+### Example
+    curl -s -X POST \
+    --data-urlencode uuid=ns-vnet1dhcp \
+    --data-urlencode display_name=if-xy9tzrtv \
+    --data-urlencode incoming_port=5 \
+    --data-urlencode interface_uuid=if-xy9tzrtv \
+    --data-urlencode outgoing_port=7 \
+    http://localhost:9090/api/1.0/network_services
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the new network_service.</td></tr>
-<tr><td>interface uuid</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>incoming_port</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>The outgoing port for this network service.</td></tr>
-<tr><td>created_at</td><td>The created date of the network_service.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the network_service.</td></tr>
-</table>
++ uuid
++ display_name
++ incoming_port
++ interface uuid
++ outgoing_port
++ created_at - The created date of the network_service.
++ updated_at - The updated date of the network_service.
+
 
 
 ## List
 ### Description
-Get a list of network_service.
+Get list of network_service.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/network_services
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/network_services
 
 ### Method
 GET
@@ -46,18 +55,21 @@ GET
 ### Request Parameters
 None
 
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/network_services
+
 ### Response Elements
 List of the network_service, the element is the following.
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the network_service.</td></tr>
-<tr><td>interface uuid</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>incoming_port</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>The outgoing port for this network service.</td></tr>
-<tr><td>created_at</td><td>The created date of the network_service.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the network_service.</td></tr>
-</table>
+
++ uuid
++ display_name
++ incoming_port
++ interface uuid
++ outgoing_port
++ created_at
++ updated_at
+
 
 
 ## Show
@@ -65,28 +77,28 @@ List of the network_service, the element is the following.
 Get specified network_service details.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/network_services/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/network_services/*UUID*
 
 ### Method
 GET
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>String</td><td>required</td><td>The uuid of the network_service. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the network_service.
+
+### Example
+    curl -s -X GET \
+    http://localhost:9090/api/1.0/network_services/ns-vnet1dhcp
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the network_service.</td></tr>
-<tr><td>interface uuid</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>incoming_port</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>The outgoing port for this network service.</td></tr>
-<tr><td>created_at</td><td>The created date of the network_service.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the network_service.</td></tr>
-</table>
++ uuid
++ display_name
++ incoming_port
++ interface uuid
++ outgoing_port
++ created_at
++ updated_at
+
 
 
 ## Delete
@@ -94,52 +106,59 @@ GET
 Delete specified network_service.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/network_services/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/network_services/*UUID*
 
 ### Method
 DELETE
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>String</td><td>required</td><td>The uuid of the network_service to delete. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the network_service to delete.
+
+### Example
+    curl -s -X DELETE \
+    http://localhost:9090/api/1.0/network_services/ns-vnet1dhcp
 
 ### Response Elements
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the deleted network_service.</td></tr>
-</table>
++ uuid - The uuid of the deleted network_service.
+
+
 
 ## Update
 ### Description
 Update specified network_service.
 
 ### Request URL
-http://VNET_WEBAPI_HOST:PORT/api/network_services/UUID
+http://*VNET_WEBAPI_HOST:PORT*/api/*VERSION*/network_services/*UUID*
 
 ### Method
 PUT
 
 ### Request Parameters
-<table>
-<tr><th>parameter</th><th>type</th><th>required</th><th>description</th></tr>
-<tr><td>UUID</td><td>String</td><td>required</td><td>The uuid of the network_service to update. It specifies by url-path of URL. See 'URL Request'.</td></tr>
-<tr><td>display_name</td><td>String</td><td>required</td><td>Human readable display name.</td></tr>
-<tr><td>interface_uuid</td><td>String</td><td>optional</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>incoming_port</td><td>String</td><td>optional</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>String</td><td>optional</td><td>The outgoing port for this network service.</td></tr>
-</table>
++ *UUID*
+  + *Required* **string** - The uuid of the network_service to update.
++ display_name
+  + *Optional* **string** - Human readable display name.
++ incoming_port
+  + *Optional* **string** - The incoming port for this network service.
++ interface_uuid
+  + *Optional* **string** - The interface uuid for this network service.
++ outgoing_port
+  + *Optional* **string** - The outgoing port for this network service.
+
+### Example
+    curl -s -X PUT \
+    --data-urlencode display_name=if-xy9tzrtv \
+    --data-urlencode incoming_port=5 \
+    --data-urlencode interface_uuid=if-xy9tzrtv \
+    --data-urlencode outgoing_port=7 \
+    http://localhost:9090/api/1.0/network_services/ns-vnet1dhcp
 
 ### Response Elements
-Network Service information after updating.
-<table>
-<tr><th>field</th><th>description</th></tr>
-<tr><td>uuid</td><td>The uuid of the updated network_service.</td></tr>
-<tr><td>interface uuid</td><td>The interface uuid for this network service.</td></tr>
-<tr><td>display_name</td><td>Human readable display name.</td></tr>
-<tr><td>incoming_port</td><td>The incoming port for this network service.</td></tr>
-<tr><td>outgoing_port</td><td>The outgoing port for this network service.</td></tr>
-<tr><td>created_at</td><td>The created date of the network_service.</td></tr>
-<tr><td>updated_at</td><td>The updated date of the network_service.</td></tr>
-</table>
++ uuid
++ display_name
++ incoming_port
++ interface uuid
++ outgoing_port
++ created_at
++ updated_at
