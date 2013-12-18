@@ -145,7 +145,7 @@ PUT
   + *Optional* **string** - The uuid of the network to lease this ip in.
 
 ### Example
-    curl -s -X POST \
+    curl -s -X PUT \
     --data-urlencode ipv4_address=172.16.20.100 \
     --data-urlencode mac_lease_uuid=ml-t0xjyews \
     --data-urlencode network_uuid=nw-public \
