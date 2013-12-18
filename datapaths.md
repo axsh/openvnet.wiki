@@ -26,7 +26,6 @@ POST
 + uuid
   + *Optional* **string** - If omitted, the systemdefault is used.
 
-
 ### Example
     curl -s -X POST \
     --data-urlencode uuid=dp-node1 \
