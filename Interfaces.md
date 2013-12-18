@@ -82,8 +82,8 @@ List of the interface, the element is the following.
 + mode
 + owner_datapath_id
 + port_name
-+ created_at - The created date of the interface.
-+ updated_at - The updated date of the interface.
++ created_at
++ updated_at
 
 
 
@@ -115,8 +115,8 @@ GET
 + mode
 + owner_datapath_id
 + port_name
-+ created_at - The created date of the interface.
-+ updated_at - The updated date of the interface.
++ created_at
++ updated_at
 
 
 
@@ -191,8 +191,8 @@ PUT
 + mode
 + owner_datapath_id
 + port_name
-+ created_at - The created date of the interface.
-+ updated_at - The updated date of the interface.
++ created_at
++ updated_at
 
 
 
