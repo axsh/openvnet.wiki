@@ -1,8 +1,10 @@
 # FLowTableの概要 #
 
+## FlowTableによるルーティング
+
 ![RouterFlowTable](images/vnet_router_flowtable_img.gif)
 
-# metadata
+## metadataの構造と使い方
 
 metadataはOpenFlow1.1以上のバージョンでサポートされている、64bitのレジスタです。あるフローテーブルから別のフローテーブルへ情報を伝達するために使用されます。
 
@@ -15,7 +17,7 @@ OpenVNetで使われるmetadataは各ビット毎に役割が異なります。
 
 2013年12月24日現在、以下の値が定義されています。
 
-## metadata type field
+### metadata type field
 
     METADATA_TYPE_SHIFT      = 56
     METADATA_TYPE_MASK       = (0xff << METADATA_TYPE_SHIFT)
@@ -32,7 +34,7 @@ OpenVNetで使われるmetadataは各ビット毎に役割が異なります。
     METADATA_TYPE_TUNNEL          = (0xa << METADATA_TYPE_SHIFT)
     METADATA_TYPE_DP_NETWORK      = (0xb << METADATA_TYPE_SHIFT)
 
-## metadata flag field
+### metadata flag field
 
     METADATA_FLAGS_SHIFT = 40
     METADATA_FLAGS_MASK = (0xffff << METADATA_FLAGS_SHIFT)
@@ -46,7 +48,7 @@ OpenVNetで使われるmetadataは各ビット毎に役割が異なります。
     METADATA_FLAG_MAC2MAC    = (0x040 << METADATA_FLAGS_SHIFT)
     METADATA_FLAG_IGNORE_MAC2MAC = (0x100 << METADATA_FLAGS_SHIFT)
 
-## metadataを用いたflowの例
+### metadataを用いたflowの例
 
     0-02       47       0 => in_port=2 actions=write_metadata:TYPE_INTERFACE|LOCAL(0x700040000000004/0xff000c00ffffffff),goto_table:TABLE_INTERFACE_EGRESS_CLASSIFIER(15)
 
@@ -64,7 +66,7 @@ OpenVNetで使われるmetadataは各ビット毎に役割が異なります。
 指定したテーブルへ遷移します。ここでは15番テーブルが指定されています。
 
 
-# cookie
+## cookieの構造と使い方
 
 cookieは64ビットの値でflow毎に設定することができます。OpenVNetではflowを一意に探し出すIDとして使用しており、以下のようなビット構造を持っています。
 
@@ -72,7 +74,7 @@ cookieは64ビットの値でflow毎に設定することができます。OpenV
 - <56, 32]：cookie tag field
 - <32,  0]：cookie ID
 
-## cookie prefix field
+### cookie prefix field
 
     COOKIE_PREFIX_SHIFT = 56
     COOKIE_PREFIX_MASK = (0xff << COOKIE_PREFIX_SHIFT)
@@ -109,7 +111,7 @@ cookieは64ビットの値でflow毎に設定することができます。OpenV
     COOKIE_TYPE_TRANSLATION    = (COOKIE_PREFIX_TRANSLATION << COOKIE_PREFIX_SHIFT)
     COOKIE_TYPE_FILTER         = (COOKIE_PREFIX_FILTER << COOKIE_PREFIX_SHIFT)
 
-## cookie tag field
+### cookie tag field
 
     OPTIONAL_TYPE_MASK        = 0xf
 
@@ -126,6 +128,6 @@ cookieは64ビットの値でflow毎に設定することができます。OpenV
     TAG_ARP_REPLY             = 0x5
     TAG_ICMP_REQUEST          = 0x6
 
-## cookie ID
+### cookie ID
 
 前述のmetadata value fieldと同様に、OpenVNetが使用するDBの各レコードのIDが指定されます。
