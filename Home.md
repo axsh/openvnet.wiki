@@ -1,12 +1,12 @@
 # Welcome to the OpenVNet wiki
-### Documentations
+### Document
 
 - [Installation Guide](https://github.com/axsh/openvnet/blob/master/docs/InstallGuide.md)
 
-### References
+### Reference
 
 - [[WebAPI Reference|WebAPI-Reference]]
 
-### Technical Informations
+### Technical White Paper
 
 - [[Flow Table (Japanese)|FlowTable]]
