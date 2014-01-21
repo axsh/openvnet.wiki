@@ -1,5 +1,5 @@
 # Welcome to the OpenVNet wiki
-### Document
+### Documentation
 
 - [Installation Guide](https://github.com/axsh/openvnet/blob/master/docs/InstallGuide.md)
 
