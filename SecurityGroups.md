@@ -1,12 +1,10 @@
-# Security Groups
-
-## Summary
+# Summary
 
 Security groups are OpenVNet's built in firewall. You can create groups and then place interfaces in them.
 
 Users are able to write firewall rules into security groups. These will accept IPv4 traffic depending on source address, protocol and destination port. Any traffic that doesn't match any of the rules will be dropped.
 
-## Rules
+# Rules
 
 Here are a couple examples showing the syntax that security group rules use:
 
@@ -30,7 +28,7 @@ You can add multiple rules to a security group. They are separated by line break
 
 If we have security group 'sg-test' with the above rules, all three rules would be applied for all interfaces in 'sg-test'.
 
-## Connection tracking
+# Connection tracking
 
 One problem that arises when using security groups is that Open vSwitch is stateless. It doesn't track the tcp connections that interfaces have open. What that means is that interfaces will be able to make tcp connection to the outside world, but their reply packets are going to be dropped.
 
@@ -38,7 +36,7 @@ We use a very primitive form of connection tracking to solve this. We don't *rea
 
 For example an interface sends out a new tcp packet from port 45678 to 192.168.4.45 on port 222, then we make add a flow to the **INGRESS_FILTER** table that accepts tcp traffic from 192.168.4.45:222 to 45678. This flow will be automatically deleted when no more packets pass through it for a certain amount of time. The same is done for UDP packets.
 
-## Under the hood
+# Under the hood
 
 There are three flow tables related to security groups.
 
@@ -73,13 +71,13 @@ When an outgoing packet is caught in *TABLE_INTERFACE_EGRESS_FILTER*, a connecti
 
 Any traffic that doesn't match any flows in this table will be dropped.
 
-## Planned features
+# Planned features
 
-### Isolation
+## Isolation
 
 Interfaces in the same security group will accept all IPv4 traffic from each other.
 
-### Reference
+## Reference
 
 This is a feature that we're currently working on. It's available in Wakame-vdc's Netfilter based security groups but not yet in OpenVNet's security groups. It allows you to write another security group's uuid in a rule instead of an ip address. When doing so, the rule will be applied for the ip address of every interface in that group.
 
