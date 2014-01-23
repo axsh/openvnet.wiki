@@ -54,7 +54,7 @@ POST
 
 
 
-## List of intafaces
+## List of interfaces
 ### Description
 Get list of interfaces.
 
