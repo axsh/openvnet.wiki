@@ -13,6 +13,9 @@
 ## K
 ## L
 ## M
+### Management Line
+The network to connect between OpenVNet instances to share a message connection.
+
 ## N
 ## O
 ## P
